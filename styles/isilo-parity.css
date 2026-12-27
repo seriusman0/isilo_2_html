@@ -1,0 +1,709 @@
+/* iSilo parity reader: plain white reading canvas + collapsible page sidebar. */
+:root {
+  --isilo-link: #2040a0;
+  --isilo-ink: #111827;
+  --isilo-muted: #667085;
+  --isilo-line: #e8edf3;
+  --isilo-navy: #10243e;
+  --isilo-navy-deep: #0a192b;
+  --isilo-sky: #7fc4ff;
+  --sidebar-width: 304px;
+  --toolbar-height: 54px;
+  --ui-font: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --reader-font: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  background: #ffffff;
+  color: var(--isilo-ink);
+  font-family: var(--ui-font);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.sr-only {
+  display: inline-block;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.app {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+/* ---------- Collapsible sidebar ---------- */
+.sidebar {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  flex: 0 0 var(--sidebar-width);
+  flex-direction: column;
+  width: var(--sidebar-width);
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  color: #e8f1fb;
+  background:
+    radial-gradient(circle at 18% 0%, rgba(127, 196, 255, 0.16), transparent 38%),
+    linear-gradient(180deg, var(--isilo-navy) 0%, var(--isilo-navy-deep) 100%);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 4px 0 18px rgba(9, 22, 39, 0.12);
+  transition: margin-left 0.22s ease, opacity 0.18s ease, visibility 0.18s ease;
+}
+
+.app.sidebar-collapsed .sidebar {
+  margin-left: calc(var(--sidebar-width) * -1);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.sidebar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px 16px 12px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.brand-wrap {
+  min-width: 0;
+}
+
+.brand-name {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.brand-sub {
+  margin-top: 4px;
+  color: #9eb7d1;
+  font-size: 10.5px;
+  line-height: 1.25;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+
+.sidebar-close,
+.toolbar-btn,
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease, opacity 0.14s ease;
+}
+
+.sidebar-close {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  color: #c7dbef;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 18px;
+  line-height: 1;
+}
+
+.sidebar-close:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.sidebar-meta {
+  padding: 11px 18px 3px;
+  color: #a9bed5;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.sidebar-search {
+  padding: 8px 12px 10px;
+}
+
+.sidebar-search input {
+  width: 100%;
+  padding: 9px 11px;
+  color: #f2f7fc;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  outline: none;
+  font-size: 13px;
+}
+
+.sidebar-search input::placeholder {
+  color: #94acc5;
+}
+
+.sidebar-search input:focus {
+  border-color: rgba(127, 196, 255, 0.8);
+  box-shadow: 0 0 0 3px rgba(127, 196, 255, 0.15);
+}
+
+.page-list {
+  flex: 1;
+  min-height: 0;
+  padding: 2px 8px 18px;
+  overflow-y: auto;
+  scrollbar-color: rgba(160, 190, 220, 0.45) transparent;
+}
+
+.page-item {
+  display: grid;
+  grid-template-columns: 45px minmax(0, 1fr);
+  align-items: start;
+  gap: 7px;
+  width: 100%;
+  margin: 2px 0;
+  padding: 8px 9px;
+  color: #dce8f5;
+  text-align: left;
+  text-decoration: none;
+  border-radius: 7px;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.page-item:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.page-item.active {
+  color: #ffffff;
+  background: linear-gradient(90deg, rgba(94, 181, 245, 0.28), rgba(94, 181, 245, 0.10));
+  box-shadow: inset 2px 0 0 var(--isilo-sky);
+}
+
+.page-item[hidden] {
+  display: none;
+}
+
+.page-item-num {
+  padding-top: 2px;
+  color: #8db5db;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+}
+
+.page-item.active .page-item-num {
+  color: #b9e0ff;
+}
+
+.page-item-title {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 12.5px;
+  line-height: 1.38;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.sidebar-foot {
+  padding: 11px 18px 14px;
+  color: #829bb6;
+  font-size: 11px;
+  line-height: 1.4;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sidebar-backdrop {
+  display: none;
+}
+
+/* ---------- Reader canvas: plain white ---------- */
+.reader {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: #ffffff;
+}
+
+.reader-toolbar {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex: 0 0 var(--toolbar-height);
+  align-items: center;
+  gap: 12px;
+  min-height: var(--toolbar-height);
+  padding: 0 18px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--isilo-line);
+}
+
+.toolbar-btn,
+.nav-btn {
+  min-height: 34px;
+  padding: 6px 11px;
+  color: #27364a;
+  background: #f5f7fa;
+  border: 1px solid #e2e8f0;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.toolbar-btn:hover,
+.nav-btn:hover:not(:disabled) {
+  color: #10243e;
+  background: #edf2f8;
+}
+
+.nav-btn:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.reader-position {
+  flex: 1;
+  min-width: 0;
+  color: var(--isilo-muted);
+  font-size: 12.5px;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reader-position strong {
+  color: #27364a;
+  font-weight: 600;
+}
+
+.reader-scroll {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #ffffff;
+  scroll-behavior: smooth;
+  overscroll-behavior: contain;
+}
+
+.page-section {
+  position: relative;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 34px clamp(22px, 4.5vw, 58px) 76px;
+  color: var(--isilo-ink);
+  background: #ffffff;
+  font-family: var(--reader-font);
+  font-size: clamp(16px, 0.18vw + 15px, 17.5px);
+  line-height: 1.72;
+  letter-spacing: 0.002em;
+}
+
+.page-section + .page-section {
+  border-top: 1px solid #eef2f6;
+}
+
+.page-cover {
+  max-width: 1520px;
+  padding: 26px clamp(18px, 3.4vw, 54px) 58px;
+}
+
+.page-body {
+  width: 100%;
+}
+
+/* Allow copied HTML as a standalone file: links look right on any screen. */
+.page-stub {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 20px clamp(22px, 4.5vw, 58px) 28px;
+  color: #7a8797;
+  background: #ffffff;
+  border-top: 1px dashed #e5ebf2;
+  font-family: var(--ui-font);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.page-stub .stub-note {
+  margin: 0 0 2px;
+}
+
+.page-stub .isilo-anchor {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* ---------- Content blocks and runs ---------- */
+.isilo-block {
+  margin: 0 0 0.62em;
+  overflow-wrap: break-word;
+  word-break: normal;
+  white-space: normal;
+}
+
+.block-paragraph {
+  margin: 0 0 0.68em;
+}
+
+.block-heading {
+  margin: 1.35em 0 0.55em;
+  font-size: 1.28em;
+  font-weight: 700;
+  line-height: 1.38;
+}
+
+.page-body > .isilo-block:first-child {
+  margin-top: 0;
+}
+
+.page-body > .isilo-block:last-child {
+  margin-bottom: 0;
+}
+
+.block-index-grid {
+  margin: 0 0 0.78em;
+  line-height: 1.64;
+}
+
+.align-left {
+  text-align: left;
+}
+
+.align-center {
+  text-align: center;
+}
+
+.isilo-run {
+  color: inherit;
+}
+
+[data-bold="true"] {
+  font-weight: 700;
+}
+
+.isilo-anchor {
+  scroll-margin-top: 18px;
+}
+
+sup.ref {
+  position: static;
+  vertical-align: super;
+  font-size: 0.72em;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+/* Tautan selalu inline normal di dalam aliran teks: tanpa kotak/overlay. */
+.isilo-link,
+.isilo-link:visited {
+  display: inline;
+  position: static;
+  color: var(--isilo-link) !important;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.isilo-link:hover,
+.isilo-link:focus-visible {
+  color: var(--isilo-link) !important;
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.isilo-link:focus-visible {
+  outline: 2px solid rgba(32, 64, 160, 0.35);
+  outline-offset: 2px;
+}
+
+sup.ref .isilo-link,
+sup.ref .isilo-link:hover,
+sup.ref .isilo-link:focus-visible {
+  color: var(--isilo-link) !important;
+  text-decoration: none;
+}
+
+.isilo-link-unresolved {
+  text-decoration: underline dotted !important;
+}
+
+/* ---------- Page 1 cover assets (aliran normal, tanpa overlay) ---------- */
+.cover-art {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 1395px;
+  margin: 0 auto;
+  background: #ffffff;
+}
+
+.cover-asset {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+}
+
+.cover-runs {
+  display: block;
+  max-width: 760px;
+  margin: 1.6em auto 0;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.cover-runs .isilo-block {
+  margin: 0 0 0.4em;
+}
+
+/* Tautan baris judul cover: bersih, inline, di bawah lapisan gambar. */
+.isilo-link.cover-link,
+.isilo-link.cover-link:visited {
+  display: inline;
+  position: static;
+  color: var(--isilo-link) !important;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  font-weight: 700;
+}
+
+.isilo-link.cover-link:hover,
+.isilo-link.cover-link:focus-visible {
+  color: #16327e !important;
+  text-decoration: underline;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .app {
+    display: block;
+  }
+
+  .reader {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: min(88vw, var(--sidebar-width));
+    flex-basis: auto;
+    margin-left: 0;
+    transform: translateX(0);
+    transition: transform 0.22s ease, opacity 0.18s ease, visibility 0.18s ease;
+  }
+
+  .app.sidebar-collapsed .sidebar {
+    margin-left: 0;
+    transform: translateX(-102%);
+  }
+
+  .app:not(.sidebar-collapsed) .sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 15;
+    display: block;
+    background: rgba(10, 25, 43, 0.34);
+  }
+
+  .reader-toolbar {
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .page-section {
+    padding-top: 26px;
+    padding-bottom: 54px;
+  }
+}
+
+/* ---------- Paginated viewer + standalone page documents ---------- */
+[hidden] {
+  display: none !important;
+}
+
+a.toolbar-btn {
+  text-decoration: none;
+}
+
+a.toolbar-btn.is-disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.viewer-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #ffffff;
+}
+
+.viewer-host {
+  min-height: 100%;
+  background: #ffffff;
+}
+
+.reader-scroll.mode-frame {
+  overflow: hidden;
+}
+
+.reader-scroll.mode-fetch {
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.viewer-error {
+  max-width: 720px;
+  margin: 60px auto;
+  padding: 24px;
+  color: #27364a;
+  background: #f8fafc;
+  border: 1px solid var(--isilo-line);
+  border-radius: 10px;
+}
+
+.viewer-error p {
+  margin-top: 0;
+}
+
+.viewer-noscript {
+  max-width: 720px;
+  margin: 32px auto;
+  padding: 0 24px;
+  color: #27364a;
+  line-height: 1.6;
+}
+
+/* pages/page-XXXX.html juga bisa dibuka langsung tanpa viewer. */
+html.page-doc,
+html.page-doc body {
+  height: auto;
+  min-height: 100%;
+  overflow: auto;
+  background: #ffffff;
+}
+
+body.page-standalone {
+  margin: 0;
+  overflow: auto;
+  color: var(--isilo-ink);
+  background: #ffffff;
+}
+
+body.page-standalone .page-section {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 34px clamp(22px, 4.5vw, 58px) 76px;
+  background: #ffffff;
+}
+
+body.page-standalone .page-cover {
+  max-width: 1520px;
+  padding: 26px clamp(18px, 3.4vw, 54px) 58px;
+}
+
+body.page-standalone .page-stub {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 20px clamp(22px, 4.5vw, 58px) 28px;
+  border-top: 0;
+}
+
+@media (max-width: 900px) {
+  body.page-standalone .page-section {
+    padding-top: 26px;
+    padding-bottom: 54px;
+  }
+}
+
+@media print {
+  body {
+    overflow: visible;
+  }
+
+  .app {
+    display: block;
+    height: auto;
+  }
+
+  .sidebar,
+  .reader-toolbar,
+  .page-stub {
+    display: none !important;
+  }
+
+  .reader,
+  .reader-scroll {
+    height: auto;
+    overflow: visible;
+  }
+
+  .page-section {
+    max-width: none;
+    padding: 0;
+  }
+
+  .isilo-link,
+  .isilo-link:visited {
+    color: var(--isilo-link) !important;
+  }
+}

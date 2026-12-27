@@ -1,0 +1,1044 @@
+{
+  "version": 1,
+  "generated_at": "2026-12-25T11:40:20.073893+00:00",
+  "tool": "pipeline/probe_clicks_sample.py",
+  "isilo": {
+    "window_title": "iSilo - [RHv2019-FV-Seriusman]",
+    "hwnd": 459370,
+    "pane": {
+      "left": 164,
+      "top": 235,
+      "right": 1588,
+      "bottom": 877
+    },
+    "page_count": 1137
+  },
+  "pages_probed": [
+    1,
+    2
+  ],
+  "results": [
+    {
+      "page": 1,
+      "label": "text:Program “ROTI HAYAT”",
+      "kind": "text",
+      "source_rect": [
+        583,
+        41,
+        242,
+        19
+      ],
+      "page_point": [
+        704,
+        50
+      ],
+      "screen_point": [
+        868,
+        285
+      ],
+      "before_page": 1,
+      "after_page": 1,
+      "page_changed": false,
+      "view_changed": false,
+      "clickable": false,
+      "back_page": 1,
+      "back_ok": true
+    },
+    {
+      "page": 1,
+      "label": "text:ALKITAB versi PEMULIHAN",
+      "kind": "text",
+      "source_rect": [
+        575,
+        98,
+        255,
+        14
+      ],
+      "page_point": [
+        702,
+        105
+      ],
+      "screen_point": [
+        866,
+        340
+      ],
+      "before_page": 1,
+      "after_page": 1117,
+      "page_changed": true,
+      "view_changed": true,
+      "clickable": true,
+      "back_page": 1,
+      "back_ok": true
+    },
+    {
+      "page": 1,
+      "label": "text:KIDUNG SUPLEMEN",
+      "kind": "text",
+      "source_rect": [
+        610,
+        126,
+        187,
+        14
+      ],
+      "page_point": [
+        703,
+        133
+      ],
+      "screen_point": [
+        867,
+        368
+      ],
+      "before_page": 1,
+      "after_page": 101,
+      "page_changed": true,
+      "view_changed": true,
+      "clickable": true,
+      "back_page": 1,
+      "back_ok": true
+    },
+    {
+      "page": 1,
+      "label": "text:PELAJARAN HAYAT",
+      "kind": "text",
+      "source_rect": [
+        614,
+        154,
+        180,
+        14
+      ],
+      "page_point": [
+        704,
+        161
+      ],
+      "screen_point": [
+        868,
+        396
+      ],
+      "before_page": 1,
+      "after_page": 1118,
+      "page_changed": true,
+      "view_changed": true,
+      "clickable": true,
+      "back_page": 1,
+      "back_ok": true
+    },
+    {
+      "page": 1,
+      "label": "text:BUKU-BUKU ROHANI",
+      "kind": "text",
+      "source_rect": [
+        604,
+        182,
+        200,
+        14
+      ],
+      "page_point": [
+        704,
+        189
+      ],
+      "screen_point": [
+        868,
+        424
+      ],
+      "before_page": 1,
+      "after_page": 480,
+      "page_changed": true,
+      "view_changed": true,
+      "clickable": true,
+      "back_page": 1,
+      "back_ok": true
+    },
+    {
+      "page": 1,
+      "label": "image:block3",
+      "kind": "image",
+      "source_rect": [
+        656,
+        210,
+        94,
+        94
+      ],
+      "page_point": [
+        703,
+        257
+      ],
+      "screen_point": [
+        867,
+        492
+      ],
+      "before_page": 1,
+      "after_page": 1,
+      "page_changed": false,
+      "view_changed": false,
+      "clickable": false,
+      "back_page": 1,
+      "back_ok": true
+    },
+    {
+      "page": 1,
+      "label": "text:Seriusman",
+      "kind": "text",
+      "source_rect": [
+        654,
+        309,
+        99,
+        14
+      ],
+      "page_point": [
+        703,
+        316
+      ],
+      "screen_point": [
+        867,
+        551
+      ],
+      "before_page": 1,
+      "after_page": 1,
+      "page_changed": false,
+      "view_changed": false,
+      "clickable": false,
+      "back_page": 1,
+      "back_ok": true
+    },
+    {
+      "page": 1,
+      "label": "text:Versi 2.20",
+      "kind": "text",
+      "source_rect": [
+        670,
+        386,
+        66,
+        10
+      ],
+      "page_point": [
+        703,
+        391
+      ],
+      "screen_point": [
+        867,
+        626
+      ],
+      "before_page": 1,
+      "after_page": 1,
+      "page_changed": false,
+      "view_changed": false,
+      "clickable": false,
+      "back_page": 1,
+      "back_ok": true
+    },
+    {
+      "page": 1,
+      "label": "grid:0.08,0.12",
+      "kind": "grid",
+      "source_rect": [
+        6,
+        83,
+        1395,
+        272
+      ],
+      "page_point": [
+        117,
+        115
+      ],
+      "screen_point": [
+        281,
+        350
+      ],
+      "before_page": 1,
+      "after_page": 1,
+      "page_changed": false,
+      "view_changed": false,
+      "clickable": false,
+      "back_page": 1,
+      "back_ok": true
+    },
+    {
+      "page": 1,
+      "label": "grid:0.08,0.50",
+      "kind": "grid",
+      "source_rect": [
+        6,
+        83,
+        1395,
+        272
+      ],
+      "page_point": [
+        117,
+        219
+      ],
+      "screen_point": [
+        281,
+        454
+      ],
+      "before_page": 1,
+      "after_page": 1,
+      "page_changed": false,
+      "view_changed": false,
+      "clickable": false,
+      "back_page": 1,
+      "back_ok": true
+    },
+    {
+      "page": 1,
+      "label": "grid:0.08,0.88",
+      "kind": "grid",
+      "source_rect": [
+        6,
+        83,
+        1395,
+        272
+      ],
+      "page_point": [
+        117,
+        322
+      ],
+      "screen_point": [
+        281,
+        557
+      ],
+      "before_page": 1,
+      "after_page": 1,
+      "page_changed": false,
+      "view_changed": false,
+      "clickable": false,
+      "back_page": 1,
+      "back_ok": true
+    },
+    {
+      "page": 1,
+      "label": "grid:0.25,0.12",
+      "kind": "grid",
+      "source_rect": [
+        6,
+        83,
+        1395,
+        272
+      ],
+      "page_point": [
+        354,
+        115
+      ],
+      "screen_point": [
+        518,
+        350
+      ],
+      "before_page": 1,
+      "after_page": 1,
+      "page_changed": false,
+      "view_changed": false,
+      "clickable": false,
+      "back_page": 1,
+      "back_ok": true
+    },
+    {
+      "page": 1,
+      "label": "grid:0.25,0.50",
+      "kind": "grid",
+      "source_rect": [
+        6,
+        83,
+        1395,
+        272
+      ],
+      "page_point": [
+        354,
+        219
+      ],
+      "screen_point": [
+        518,
+        454
+      ],
+      "before_page": 1,
+      "after_page": 1,
+      "page_changed": false,
+      "view_changed": false,
+      "clickable": false,
+      "back_page": 1,
+      "back_ok": true
+    },
+    {
+      "page": 1,
+      "label": "grid:0.25,0.88",
+      "kind": "grid",
+      "source_rect": [
+        6,
+        83,
+        1395,
+        272
+      ],
+      "page_point": [
+        354,
+        322
+      ],
+      "screen_point": [
+        518,
+        557
+      ],
+      "before_page": 1,
+      "after_page": 1,
+      "page_changed": false,
+      "view_changed": false,
+      "clickable": false,
+      "back_page": 1,
+      "back_ok": true
+    },
+    {
+      "page": 1,
+      "label": "grid:0.50,0.12",
+      "kind": "grid",
+      "source_rect": [
+        6,
+        83,
+        1395,
+        272
+      ],
+      "page_point": [
+        703,
+        115
+      ],
+      "screen_point": [
+        867,
+        350
+      ],
+      "before_page": 1,
+      "after_page": 1117,
+      "page_changed": true,
+      "view_changed": true,
+      "clickable": true,
+      "back_page": 1,
+      "back_ok": true
+    },
+    {
+      "page": 1,
+      "label": "grid:0.50,0.50",
+      "kind": "grid",
+      "source_rect": [
+        6,
+        83,
+        1395,
+        272
+      ],
+      "page_point": [
+        703,
+        219
+      ],
+      "screen_point": [
+        867,
+        454
+      ],
+      "before_page": 1,
+      "after_page": 1,
+      "page_changed": false,
+      "view_changed": false,
+      "clickable": false,
+      "back_page": 1,
+      "back_ok": true
+    },
+    {
+      "page": 1,
+      "label": "grid:0.50,0.88",
+      "kind": "grid",
+      "source_rect": [
+        6,
+        83,
+        1395,
+        272
+      ],
+      "page_point": [
+        703,
+        322
+      ],
+      "screen_point": [
+        867,
+        557
+      ],
+      "before_page": 1,
+      "after_page": 1,
+      "page_changed": false,
+      "view_changed": false,
+      "clickable": false,
+      "back_page": 1,
+      "back_ok": true
+    },
+    {
+      "page": 1,
+      "label": "grid:0.75,0.12",
+      "kind": "grid",
+      "source_rect": [
+        6,
+        83,
+        1395,
+        272
+      ],
+      "page_point": [
+        1052,
+        115
+      ],
+      "screen_point": [
+        1216,
+        350
+      ],
+      "before_page": 1,
+      "after_page": 1,
+      "page_changed": false,
+      "view_changed": false,
+      "clickable": false,
+      "back_page": 1,
+      "back_ok": true
+    },
+    {
+      "page": 1,
+      "label": "grid:0.75,0.50",
+      "kind": "grid",
+      "source_rect": [
+        6,
+        83,
+        1395,
+        272
+      ],
+      "page_point": [
+        1052,
+        219
+      ],
+      "screen_point": [
+        1216,
+        454
+      ],
+      "before_page": 1,
+      "after_page": 1,
+      "page_changed": false,
+      "view_changed": false,
+      "clickable": false,
+      "back_page": 1,
+      "back_ok": true
+    },
+    {
+      "page": 1,
+      "label": "grid:0.75,0.88",
+      "kind": "grid",
+      "source_rect": [
+        6,
+        83,
+        1395,
+        272
+      ],
+      "page_point": [
+        1052,
+        322
+      ],
+      "screen_point": [
+        1216,
+        557
+      ],
+      "before_page": 1,
+      "after_page": 1,
+      "page_changed": false,
+      "view_changed": false,
+      "clickable": false,
+      "back_page": 1,
+      "back_ok": true
+    },
+    {
+      "page": 1,
+      "label": "grid:0.92,0.12",
+      "kind": "grid",
+      "source_rect": [
+        6,
+        83,
+        1395,
+        272
+      ],
+      "page_point": [
+        1289,
+        115
+      ],
+      "screen_point": [
+        1453,
+        350
+      ],
+      "before_page": 1,
+      "after_page": 1,
+      "page_changed": false,
+      "view_changed": false,
+      "clickable": false,
+      "back_page": 1,
+      "back_ok": true
+    },
+    {
+      "page": 1,
+      "label": "grid:0.92,0.50",
+      "kind": "grid",
+      "source_rect": [
+        6,
+        83,
+        1395,
+        272
+      ],
+      "page_point": [
+        1289,
+        219
+      ],
+      "screen_point": [
+        1453,
+        454
+      ],
+      "before_page": 1,
+      "after_page": 1,
+      "page_changed": false,
+      "view_changed": false,
+      "clickable": false,
+      "back_page": 1,
+      "back_ok": true
+    },
+    {
+      "page": 1,
+      "label": "grid:0.92,0.88",
+      "kind": "grid",
+      "source_rect": [
+        6,
+        83,
+        1395,
+        272
+      ],
+      "page_point": [
+        1289,
+        322
+      ],
+      "screen_point": [
+        1453,
+        557
+      ],
+      "before_page": 1,
+      "after_page": 1,
+      "page_changed": false,
+      "view_changed": false,
+      "clickable": false,
+      "back_page": 1,
+      "back_ok": true
+    },
+    {
+      "page": 2,
+      "label": "control_link:Ul. 31:9",
+      "kind": "control_link",
+      "source_rect": [
+        519,
+        203,
+        66,
+        16
+      ],
+      "page_point": [
+        552,
+        211
+      ],
+      "screen_point": [
+        716,
+        446
+      ],
+      "before_page": 2,
+      "after_page": 6,
+      "page_changed": true,
+      "view_changed": true,
+      "clickable": true,
+      "back_page": 2,
+      "back_ok": true
+    },
+    {
+      "page": 2,
+      "label": "control_link:Luk. 24:27",
+      "kind": "control_link",
+      "source_rect": [
+        634,
+        203,
+        82,
+        16
+      ],
+      "page_point": [
+        675,
+        211
+      ],
+      "screen_point": [
+        839,
+        446
+      ],
+      "before_page": 2,
+      "after_page": 43,
+      "page_changed": true,
+      "view_changed": true,
+      "clickable": true,
+      "back_page": 2,
+      "back_ok": true
+    },
+    {
+      "page": 2,
+      "label": "control_link:Yoh. 1:45",
+      "kind": "control_link",
+      "source_rect": [
+        765,
+        203,
+        74,
+        16
+      ],
+      "page_point": [
+        802,
+        211
+      ],
+      "screen_point": [
+        966,
+        446
+      ],
+      "before_page": 2,
+      "after_page": 44,
+      "page_changed": true,
+      "view_changed": true,
+      "clickable": true,
+      "back_page": 2,
+      "back_ok": true
+    },
+    {
+      "page": 2,
+      "label": "plain:number_01",
+      "kind": "plain_number",
+      "source_rect": [
+        576,
+        44,
+        254,
+        12
+      ],
+      "page_point": [
+        588,
+        50
+      ],
+      "screen_point": [
+        752,
+        285
+      ],
+      "before_page": 2,
+      "after_page": 2,
+      "page_changed": false,
+      "view_changed": true,
+      "clickable": true,
+      "back_page": 2,
+      "back_ok": true
+    },
+    {
+      "page": 2,
+      "label": "plain:number_50",
+      "kind": "plain_number",
+      "source_rect": [
+        563,
+        128,
+        280,
+        12
+      ],
+      "page_point": [
+        832,
+        134
+      ],
+      "screen_point": [
+        996,
+        369
+      ],
+      "before_page": 2,
+      "after_page": 2,
+      "page_changed": false,
+      "view_changed": true,
+      "clickable": true,
+      "back_page": 2,
+      "back_ok": true
+    },
+    {
+      "page": 2,
+      "label": "plain:Penulis:",
+      "kind": "plain_text",
+      "source_rect": [
+        671,
+        167,
+        63,
+        13
+      ],
+      "page_point": [
+        702,
+        173
+      ],
+      "screen_point": [
+        866,
+        408
+      ],
+      "before_page": 2,
+      "after_page": 2,
+      "page_changed": false,
+      "view_changed": false,
+      "clickable": false,
+      "back_page": 2,
+      "back_ok": true
+    },
+    {
+      "page": 2,
+      "label": "plain:Waktu Penulisan:",
+      "kind": "plain_text",
+      "source_rect": [
+        631,
+        257,
+        143,
+        13
+      ],
+      "page_point": [
+        702,
+        263
+      ],
+      "screen_point": [
+        866,
+        498
+      ],
+      "before_page": 2,
+      "after_page": 2,
+      "page_changed": false,
+      "view_changed": false,
+      "clickable": false,
+      "back_page": 2,
+      "back_ok": true
+    },
+    {
+      "page": 2,
+      "label": "plain:Tempat Penulisan:",
+      "kind": "plain_text",
+      "source_rect": [
+        625,
+        365,
+        153,
+        16
+      ],
+      "page_point": [
+        701,
+        373
+      ],
+      "screen_point": [
+        865,
+        608
+      ],
+      "before_page": 2,
+      "after_page": 2,
+      "page_changed": false,
+      "view_changed": false,
+      "clickable": false,
+      "back_page": 2,
+      "back_ok": true
+    },
+    {
+      "page": 2,
+      "label": "plain:Rentang Waktu",
+      "kind": "plain_text",
+      "source_rect": [
+        572,
+        401,
+        261,
+        16
+      ],
+      "page_point": [
+        702,
+        409
+      ],
+      "screen_point": [
+        866,
+        644
+      ],
+      "before_page": 2,
+      "after_page": 2,
+      "page_changed": false,
+      "view_changed": false,
+      "clickable": false,
+      "back_page": 2,
+      "back_ok": true
+    },
+    {
+      "page": 2,
+      "label": "plain:inline_(1:1)",
+      "kind": "plain_reference",
+      "source_rect": [
+        594,
+        419,
+        218,
+        16
+      ],
+      "page_point": [
+        796,
+        427
+      ],
+      "screen_point": [
+        960,
+        662
+      ],
+      "before_page": 2,
+      "after_page": 2,
+      "page_changed": false,
+      "view_changed": true,
+      "clickable": true,
+      "back_page": 2,
+      "back_ok": true
+    },
+    {
+      "page": 2,
+      "label": "plain:inline_(50:26)",
+      "kind": "plain_reference",
+      "source_rect": [
+        604,
+        455,
+        199,
+        16
+      ],
+      "page_point": [
+        787,
+        463
+      ],
+      "screen_point": [
+        951,
+        698
+      ],
+      "before_page": 2,
+      "after_page": 2,
+      "page_changed": false,
+      "view_changed": true,
+      "clickable": true,
+      "back_page": 2,
+      "back_ok": true
+    },
+    {
+      "page": 2,
+      "label": "plain:PASAL 1",
+      "kind": "plain_text",
+      "source_rect": [
+        671,
+        590,
+        65,
+        12
+      ],
+      "page_point": [
+        703,
+        596
+      ],
+      "screen_point": [
+        867,
+        831
+      ],
+      "before_page": 2,
+      "after_page": 2,
+      "page_changed": false,
+      "view_changed": false,
+      "clickable": false,
+      "back_page": 2,
+      "back_ok": true
+    },
+    {
+      "page": 2,
+      "label": "plain:Ayat :",
+      "kind": "plain_text",
+      "source_rect": [
+        678,
+        612,
+        48,
+        15
+      ],
+      "page_point": [
+        702,
+        619
+      ],
+      "screen_point": [
+        866,
+        854
+      ],
+      "before_page": 2,
+      "after_page": 2,
+      "page_changed": false,
+      "view_changed": false,
+      "clickable": false,
+      "back_page": 2,
+      "back_ok": true
+    },
+    {
+      "page": 2,
+      "label": "plain:ayat_jump_5_30",
+      "kind": "plain_reference",
+      "source_rect": [
+        617,
+        634,
+        174,
+        6
+      ],
+      "page_point": [
+        704,
+        637
+      ],
+      "screen_point": [
+        868,
+        872
+      ],
+      "before_page": 2,
+      "after_page": 2,
+      "page_changed": false,
+      "view_changed": false,
+      "clickable": false,
+      "back_page": 2,
+      "back_ok": true
+    }
+  ],
+  "summary": {
+    "page1_points": 23,
+    "page1_clickable_points": 5,
+    "page1_page_changes": 5,
+    "page1_targets": {
+      "101": [
+        "text:KIDUNG SUPLEMEN"
+      ],
+      "480": [
+        "text:BUKU-BUKU ROHANI"
+      ],
+      "1117": [
+        "text:ALKITAB versi PEMULIHAN",
+        "grid:0.50,0.12"
+      ],
+      "1118": [
+        "text:PELAJARAN HAYAT"
+      ]
+    },
+    "page2_points": 14,
+    "page2_clickable_points": 7,
+    "page2_clickable": [
+      {
+        "label": "control_link:Ul. 31:9",
+        "after_page": 6,
+        "clickable": true
+      },
+      {
+        "label": "control_link:Luk. 24:27",
+        "after_page": 43,
+        "clickable": true
+      },
+      {
+        "label": "control_link:Yoh. 1:45",
+        "after_page": 44,
+        "clickable": true
+      },
+      {
+        "label": "plain:number_01",
+        "after_page": 2,
+        "clickable": true
+      },
+      {
+        "label": "plain:number_50",
+        "after_page": 2,
+        "clickable": true
+      },
+      {
+        "label": "plain:inline_(1:1)",
+        "after_page": 2,
+        "clickable": true
+      },
+      {
+        "label": "plain:inline_(50:26)",
+        "after_page": 2,
+        "clickable": true
+      }
+    ],
+    "all_back_ok": true
+  }
+}

@@ -1,0 +1,334 @@
+{
+  "version": "2.1.0",
+  "release_date": "2026-12-25",
+  "project": "iSilo Parity Reader",
+  "status": "final",
+  "output_layout": "paginated",
+  "corpus": {
+    "schema_version": 2,
+    "corpus_id": "isilo-corpus-locked",
+    "page_count": 1137,
+    "summary": {
+      "pages": 1137,
+      "unique_page_ids": 1137,
+      "anchors": 59226,
+      "unique_anchor_ids": 59226,
+      "duplicate_anchor_ids": 0,
+      "pages_processed": 1137,
+      "links_detected": 195802,
+      "links_resolved": 195549,
+      "unresolved_links": 253,
+      "output_runs": 820348,
+      "resolved_by_source": {
+        "chapter_index": 1189,
+        "cross_book_reference": 422,
+        "source_is_link": 156368,
+        "superscript_book_number": 5,
+        "superscript_footnote": 7703,
+        "superscript_verse": 29862
+      },
+      "unresolved_by_source": {
+        "cross_book_reference": 48,
+        "source_is_link": 203,
+        "superscript_book_number": 2
+      }
+    }
+  },
+  "unresolved": {
+    "total_pages": 1137,
+    "links_detected": 195802,
+    "links_resolved": 195549,
+    "unresolved_links": 253,
+    "unresolved_by_classification": {
+      "ambiguous": 5,
+      "broken": 113,
+      "external": 24,
+      "unmapped": 111
+    },
+    "unresolved_by_reason": {
+      "external_url": 24,
+      "inconsistent_book": 5,
+      "missing_chapter_anchor": 48,
+      "missing_verse_anchor": 64,
+      "unknown_song": 1,
+      "unmapped_target": 19,
+      "unsupported_anchor_pattern": 83,
+      "unsupported_index_anchor": 9
+    },
+    "unresolved_by_source": {
+      "cross_book_reference": 48,
+      "source_is_link": 203,
+      "superscript_book_number": 2
+    }
+  },
+  "verification": {
+    "total_pages": 1137,
+    "range": "0001-1137",
+    "page_files": 1138,
+    "stub_pages": 1,
+    "missing_links": 0,
+    "missing_sup": 0,
+    "duplicate_ids": 0,
+    "broken_href": 0,
+    "exit_code": 0
+  },
+  "counts": {
+    "pages_raw_files": 1137,
+    "pages_structured_files": 1137,
+    "output_selected_pages": 1137,
+    "output_page_files_total": 1138,
+    "output_stub_pages": 1,
+    "output_assets": 4,
+    "nav_index_bytes": 146392,
+    "viewer_bytes": 148974,
+    "screen_link_files": 1137
+  },
+  "artifacts": [
+    {
+      "path": "corpus_locked.json",
+      "role": "corpus schema v2 final",
+      "bytes": 360109840,
+      "sha256": "5cf2c59a9e8cd01271c2ef62eacd71e6497d093466b7d6db66a61e9a0725f4d4"
+    },
+    {
+      "path": "unresolved_links.json",
+      "role": "daftar unresolved final",
+      "bytes": 122111,
+      "sha256": "4fd87824977ec764c2d708fa9a2334a52dfde2d5707e91d7f555f9b079782f29"
+    },
+    {
+      "path": "output/viewer.html",
+      "role": "viewer shell (sidebar + halaman aktif)",
+      "bytes": 148974,
+      "sha256": "127c0c67372de45bf67a044e03093897382c4a477bd23846de4afd21cfbf004e"
+    },
+    {
+      "path": "output/nav_index.json",
+      "role": "indeks sidebar ringan",
+      "bytes": 146392,
+      "sha256": "3966477edc87c325b70b9e6b0733eb71d10f0e6df43f6c46018af41caaecc304"
+    },
+    {
+      "path": "output/pages/",
+      "role": "dokumen HTML per halaman + stub",
+      "file_count": 1138,
+      "bytes": 230561403,
+      "aggregate_sha256": "0bdd17a5826710f715b0b4fad5b5e3fdd0a987ef410c5cdc1f3ca43512a85ba5",
+      "aggregate_method": "sha256 of sorted 'filename\\0file_sha256\\n' lines",
+      "selected_page_files": 1137,
+      "stub_page_files": 1
+    },
+    {
+      "path": "output/styles/isilo-parity.css",
+      "role": "CSS tersalin di output",
+      "bytes": 11936,
+      "sha256": "c8dcecead1a05070adcd3b472e0d4397302d990e5c90e5bb0af3e135bb6cd76a"
+    },
+    {
+      "path": "output/scripts/viewer.js",
+      "role": "JS viewer tersalin di output",
+      "bytes": 14554,
+      "sha256": "2a6eb4b818ef6026b5a1baff4ec7021a70ac2478c10f18ad6cc3998acdaf8009"
+    },
+    {
+      "path": "output/scripts/page-runtime.js",
+      "role": "JS runtime halaman tersalin di output",
+      "bytes": 2096,
+      "sha256": "5fefa3092ab8aefa3f583e133f292204f13ae53088dd8726bf1a4e1d1f535452"
+    },
+    {
+      "path": "styles/isilo-parity.css",
+      "role": "sumber CSS pembaca",
+      "bytes": 11936,
+      "sha256": "c8dcecead1a05070adcd3b472e0d4397302d990e5c90e5bb0af3e135bb6cd76a"
+    },
+    {
+      "path": "scripts/viewer.js",
+      "role": "sumber JS viewer",
+      "bytes": 14554,
+      "sha256": "2a6eb4b818ef6026b5a1baff4ec7021a70ac2478c10f18ad6cc3998acdaf8009"
+    },
+    {
+      "path": "scripts/page-runtime.js",
+      "role": "sumber JS runtime halaman",
+      "bytes": 2096,
+      "sha256": "5fefa3092ab8aefa3f583e133f292204f13ae53088dd8726bf1a4e1d1f535452"
+    },
+    {
+      "path": "checkpoint.json",
+      "role": "resume state pages_raw + structured",
+      "bytes": 409073,
+      "sha256": "dbf5f2c78bafdfa5a43fae5fe5f005fee507c938e0ed0e9b23775d0d16473611"
+    },
+    {
+      "path": "assets/page_0001_banner_1.png",
+      "role": "aset sumber Page 1",
+      "bytes": 27621,
+      "sha256": "a49e96279f5353dbe5c4077583b75e1936218d5f64097188578114164df3acea"
+    },
+    {
+      "path": "assets/page_0001_image_1.png",
+      "role": "aset sumber Page 1",
+      "bytes": 14479,
+      "sha256": "9878ad35932b149c6d91dd785fed907fa2d1572b0ba3852c945797f9e07ad57d"
+    },
+    {
+      "path": "assets/page_0001_strip_1.png",
+      "role": "aset sumber Page 1",
+      "bytes": 2132,
+      "sha256": "30e1b6e105564b0d5233c3880aa91b3787931667c355a639a5eb676ca1268dc0"
+    },
+    {
+      "path": "assets/page_0001_strip_2.png",
+      "role": "aset sumber Page 1",
+      "bytes": 927,
+      "sha256": "d4fbd61282fa33542c9ab444d6bc11811adcb24b408e8b89bf1d0b01e67ebde2"
+    },
+    {
+      "path": "output/assets/page_0001_banner_1.png",
+      "role": "aset tersalin di output",
+      "bytes": 27621,
+      "sha256": "a49e96279f5353dbe5c4077583b75e1936218d5f64097188578114164df3acea"
+    },
+    {
+      "path": "output/assets/page_0001_image_1.png",
+      "role": "aset tersalin di output",
+      "bytes": 14479,
+      "sha256": "9878ad35932b149c6d91dd785fed907fa2d1572b0ba3852c945797f9e07ad57d"
+    },
+    {
+      "path": "output/assets/page_0001_strip_1.png",
+      "role": "aset tersalin di output",
+      "bytes": 2132,
+      "sha256": "30e1b6e105564b0d5233c3880aa91b3787931667c355a639a5eb676ca1268dc0"
+    },
+    {
+      "path": "output/assets/page_0001_strip_2.png",
+      "role": "aset tersalin di output",
+      "bytes": 927,
+      "sha256": "d4fbd61282fa33542c9ab444d6bc11811adcb24b408e8b89bf1d0b01e67ebde2"
+    },
+    {
+      "path": "screen_state.json",
+      "role": "resume state screening tautan",
+      "bytes": 103866,
+      "sha256": "3f745882ee5527846a8483e19b3ef7aec14caa199798a530328f929527e596cf"
+    },
+    {
+      "path": "screen_links/",
+      "role": "hasil screening kandidat tautan per halaman",
+      "file_count": 1137,
+      "bytes": 84908257,
+      "aggregate_sha256": "9b98e5299b2bb8af62b0a11fc7679e59da1176db169978f8e248b29b9e3921d1",
+      "aggregate_method": "sha256 of sorted 'filename\\0file_sha256\\n' lines"
+    }
+  ],
+  "sources": [
+    {
+      "path": "RHv2019-FV-Seriusman.pdb",
+      "role": "sumber asli iSilo",
+      "bytes": 55708932,
+      "sha256": "6cf516835fcea15d2f8f69cd7897c03b5be35bcf4f92f8deb7424500b52142bd"
+    },
+    {
+      "path": "RHv2019-FV-Seriusman.json",
+      "role": "metadata sumber",
+      "bytes": 136170802,
+      "sha256": "ba4e3101780b135ed81faa4a4291907b0897fb064d9533bd187445f896c63301"
+    },
+    {
+      "path": "_pages.jsonl",
+      "role": "cache teks halaman",
+      "bytes": 131496424,
+      "sha256": "c4b03e0b05bf54af08b56cbea7f8f7f5aad014447ed904a7966c50b632053c7a"
+    },
+    {
+      "path": "manifest.jsonl",
+      "role": "manifest link terkunci",
+      "bytes": 40760495,
+      "sha256": "06460b919f6ed3bf3d891c69689c3d0d757896a6d746f036decac63cd65a0a23"
+    }
+  ],
+  "scripts": [
+    {
+      "path": "pipeline/extract_isilo.py",
+      "role": "skrip pipeline",
+      "bytes": 23847,
+      "sha256": "b9055047c9c92197a3a4a557cb9840d214b59f0c1c1c6885f792ef5561c1b122"
+    },
+    {
+      "path": "pipeline/extract_structured.py",
+      "role": "skrip pipeline",
+      "bytes": 42721,
+      "sha256": "be79a3187f5e5ddc12fac12a642476b8388f0fbf0d93798420ece37c63e0aa0e"
+    },
+    {
+      "path": "pipeline/render_isilo_html.py",
+      "role": "skrip pipeline",
+      "bytes": 31873,
+      "sha256": "1ada0184e3703e1249b35d5aa6820064db043434b22fd9447928b91f9d74f956"
+    },
+    {
+      "path": "pipeline/research_all_pages.py",
+      "role": "skrip pipeline",
+      "bytes": 21415,
+      "sha256": "88eb20379e8909104bd120a2b8c29f3915a5afec9b7a6964d0a588e4ee2246be"
+    },
+    {
+      "path": "pipeline/resolve_corpus.py",
+      "role": "skrip pipeline",
+      "bytes": 56936,
+      "sha256": "5c1cccfd3c50fbd68cfc3ed0f80d404722adbf20eb570f47fdde82193ed84103"
+    },
+    {
+      "path": "pipeline/screen_links_sequential.py",
+      "role": "skrip pipeline",
+      "bytes": 10005,
+      "sha256": "72fd665ab0dabc93c97b091f3fc30a1f1f11fc0e417e77178da7cd6bbfe64bc6"
+    },
+    {
+      "path": "pipeline/verify_parity.py",
+      "role": "skrip pipeline",
+      "bytes": 18884,
+      "sha256": "03f89635091f99e2d5656d32dba515b4a2c8d3904c1e7a65c3178dd72dfa8f7c"
+    },
+    {
+      "path": "scripts/page-runtime.js",
+      "role": "skrip frontend sumber",
+      "bytes": 2096,
+      "sha256": "5fefa3092ab8aefa3f583e133f292204f13ae53088dd8726bf1a4e1d1f535452"
+    },
+    {
+      "path": "scripts/viewer.js",
+      "role": "skrip frontend sumber",
+      "bytes": 14554,
+      "sha256": "2a6eb4b818ef6026b5a1baff4ec7021a70ac2478c10f18ad6cc3998acdaf8009"
+    }
+  ],
+  "removed_legacy": [
+    "html/",
+    "index.html",
+    "render_isilo.html",
+    "build_html.py",
+    "build_index.py",
+    "audit_pdb_html.py",
+    "broken_links.json",
+    "probe_pages.py",
+    "resolve_links.py",
+    "link_targets.json",
+    "audit_extraction.json",
+    "_all.txt",
+    "RHv2019-FV-Seriusman.txt",
+    "__pycache__/",
+    "iSilo.lnk",
+    "output/index.html (monolitik, digantikan viewer.html + pages/)"
+  ],
+  "screening": {
+    "probed_pages": 1137,
+    "total_pages": 1137,
+    "candidates": 197133,
+    "links": 195802,
+    "plain_text": 1331,
+    "superscripts": 39181
+  }
+}

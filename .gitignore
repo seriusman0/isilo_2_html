@@ -1,0 +1,27 @@
+# File sumber/antara berukuran besar (>100 MB) tidak di-push ke GitHub
+/corpus_locked.json
+/RHv2019-FV-Seriusman.json
+/RHv2019-FV-Seriusman.pdb
+/_pages.jsonl
+/manifest.jsonl
+
+# Data antara / hasil probe (tetap lokal)
+/pages_raw/
+/pages_structured/
+/screen_links/
+/tab_scan/
+/tab_scan_claims/
+/tab_scan_workers/
+
+# State, checkpoint, log, antrean patch
+/checkpoint.json
+/screen_state.json
+/tab_scan_state.json
+/tab_scan_state.json.lock
+/*.log
+/patch_queue.json
+
+# Sampah Python / sementara
+__pycache__/
+*.pyc
+*.tmp
