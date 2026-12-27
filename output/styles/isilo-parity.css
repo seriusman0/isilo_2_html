@@ -472,6 +472,51 @@ sup.ref .isilo-link:focus-visible {
   text-decoration: underline dotted !important;
 }
 
+/* ---------- Bible pages (group "alkitab"): center / justify + markers ---------- */
+.page-bible .bible-center {
+  margin: 0 0 0.2em;
+  text-align: center;
+  text-indent: 0;
+  line-height: 1.58;
+}
+.page-bible .bible-center:first-child {
+  margin-top: 0;
+}
+.page-bible .bible-verse,
+.page-bible .bible-footnote {
+  margin: 0 0 0.7em;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: manual;
+  overflow-wrap: break-word;
+}
+.page-bible .bible-footnote {
+  margin-bottom: 0.5em;
+  font-size: 0.94em;
+  line-height: 1.62;
+}
+.page-bible .bible-verse:last-child,
+.page-bible .bible-footnote:last-child {
+  margin-bottom: 0;
+}
+.page-bible .ayat-link,
+.isilo-link.ayat-link {
+  display: inline;
+  white-space: nowrap;
+  padding: 0 0.06em;
+  border-radius: 2px;
+}
+.isilo-link.marker-link {
+  display: inline;
+  white-space: normal;
+}
+sup.ref.marker-ref {
+  font-size: 0.7em;
+  vertical-align: super;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
 /* ---------- Page 1 cover assets (aliran normal, tanpa overlay) ---------- */
 .cover-art {
   display: flex;

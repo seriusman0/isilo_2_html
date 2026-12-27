@@ -23,6 +23,9 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import bible_layout  # noqa: E402  (shared synthetic-link scanner)
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_CORPUS = BASE_DIR / "corpus_locked.json"
 DEFAULT_OUT_DIR = BASE_DIR / "output"
@@ -60,7 +63,7 @@ def load_corpus(path: Path) -> dict:
     return corpus
 
 
-def expected_page_counts(page: dict) -> tuple[int, int]:
+def expected_page_counts(page: dict, vocab=None) -> tuple[int, int]:
     links = 0
     sups = 0
     for block in page.get("blocks") or []:
@@ -69,6 +72,10 @@ def expected_page_counts(page: dict) -> tuple[int, int]:
                 links += 1
             if run.get("is_superscript"):
                 sups += 1
+    if page.get("group") == "alkitab" and vocab is not None:
+        extra_links, extra_sups = bible_layout.page_synthetic_counts(page, vocab)
+        links += extra_links
+        sups += extra_sups
     return links, sups
 
 
@@ -272,6 +279,9 @@ def verify(args) -> tuple[dict, list[dict]]:
     rendered_count = 0
 
     # ---- per-page link / superscript comparison ----
+    vocab = None
+    if any((by_index.get(idx) or {}).get("group") == "alkitab" for idx in range_indexes):
+        vocab = bible_layout.build_vocab(corpus)
     for page_index in range_indexes:
         page = by_index.get(page_index)
         if page is None:
@@ -280,7 +290,7 @@ def verify(args) -> tuple[dict, list[dict]]:
         page_id = page.get("page_id") or f"page-{page_index:04d}"
         filename = f"{page_id}.html"
         expected_filenames.add(filename)
-        json_links, json_sup = expected_page_counts(page)
+        json_links, json_sup = expected_page_counts(page, vocab)
         rendered = scanned_by_filename.get(filename)
         if rendered is None:
             errors.append({

@@ -40,8 +40,11 @@ import os
 import re
 import shutil
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import bible_layout  # noqa: E402  (shared with verify_parity.py)
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_CORPUS = BASE_DIR / "corpus_locked.json"
@@ -330,7 +333,207 @@ def render_cover_page(page: dict, emitted: set, counters: dict, asset_prefix: st
     )
 
 
-def render_normal_page(page: dict, emitted: set, counters: dict, asset_prefix: str = "") -> str:
+def render_marker_atom(atom: tuple, color_style: str) -> str:
+    """Render one synthetic footnote/cross-reference marker atom as inline HTML.
+
+    All atoms stay in normal text flow: no overlay, no absolute positioning.
+    A leading marker+word becomes one link whose superscript marker sits
+    before the word (``<a class="isilo-link marker-link"><sup class="ref
+    marker-ref">2a</sup>belum</a>``); a trailing marker is a superscript inside
+    its own link after the linked word.
+    """
+    style = esc_attr(color_style)
+    kind = atom[0]
+    if kind in ("mw", "mws"):
+        _, href, marker, word = atom
+        return (
+            f'<a class="isilo-link marker-link" href="{esc_attr(href)}" style="{style}">'
+            f'<sup class="ref marker-ref">{esc_text(marker)}</sup>{esc_text(word)}</a>'
+        )
+    if kind == "m":
+        _, href, marker = atom
+        return (
+            f'<a class="isilo-link marker-link" href="{esc_attr(href)}" style="{style}">'
+            f'<sup class="ref marker-ref">{esc_text(marker)}</sup></a>'
+        )
+    if kind == "wl":
+        _, href, word = atom
+        return (
+            f'<a class="isilo-link marker-link" href="{esc_attr(href)}" style="{style}">'
+            f'{esc_text(word)}</a>'
+        )
+    if kind == "emb":
+        _, href, pre, marker, post = atom
+        return (
+            f'<a class="isilo-link marker-link" href="{esc_attr(href)}" style="{style}">'
+            f'{esc_text(pre)}<sup class="ref marker-ref">{esc_text(marker)}</sup>{esc_text(post)}</a>'
+        )
+    return f'<span class="isilo-run" style="{style}">{esc_text(atom[1] if len(atom) > 1 else "")}</span>'
+
+
+def render_nav_part(part: str, items, color_style: str) -> str:
+    """Render one plain part of a "PASAL N / Ayat : 5~10~15" nav line."""
+    style = esc_attr(color_style)
+    out = []
+    pos = 0
+    for start, end, number, href in items:
+        if start < pos:
+            continue
+        if start > pos:
+            out.append(f'<span class="isilo-run" style="{style}">{esc_text(part[pos:start])}</span>')
+        out.append(
+            f'<a class="isilo-link ayat-link" href="{esc_attr(href)}" style="{style}" '
+            f'data-ayat-number="{esc_attr(number)}">{esc_text(number)}</a>'
+        )
+        pos = end
+    if pos < len(part):
+        out.append(f'<span class="isilo-run" style="{style}">{esc_text(part[pos:])}</span>')
+    return "".join(out)
+
+
+def render_bible_page(page: dict, emitted: set, counters: dict, asset_prefix: str,
+                       vocab) -> str:
+    """Render one ``group == "alkitab"`` page line by line.
+
+    * heading / intro / outline / range / nav lines are centred;
+    * each verse paragraph (verse anchor line + continuation lines) and each
+      footnote paragraph becomes one justified ``<p>`` so the text reflows as a
+      paragraph instead of breaking per source line;
+    * nav numbers ("Ayat : 5~10~15~...") link to the verse anchors;
+    * inline footnote/cross-reference markers in verse text are scanned and
+      rendered as clickable inline links (``bible_layout.MarkerScanner``).
+    """
+    page_id = page.get("page_id")
+    page_index = page.get("page_index")
+    title = page.get("title") or f"Halaman {page_index}"
+    anchors = page.get("anchors") or []
+    info = bible_layout.analyze_bible_page(page)
+    entries = info["entries"]
+    contexts = bible_layout.build_note_contexts(page)
+    scanner = bible_layout.MarkerScanner(vocab if vocab is not None else Counter())
+    nav_links = bible_layout.scan_page_nav_links(page)
+
+    anchors_by_line = defaultdict(list)
+    for anchor in anchors:
+        if anchor.get("kind") == "page":
+            continue
+        line = anchor.get("line")
+        if isinstance(line, int):
+            anchors_by_line[line].append(anchor)
+    anchor_lines = sorted(anchors_by_line)
+    anchor_pos = 0
+
+    def emit_anchors_upto(line):
+        nonlocal anchor_pos
+        limit = line if line is not None else 10 ** 9
+        out = []
+        while anchor_pos < len(anchor_lines) and anchor_lines[anchor_pos] <= limit:
+            for anchor in anchors_by_line[anchor_lines[anchor_pos]]:
+                aid = anchor.get("anchor_id")
+                if aid and aid not in emitted:
+                    emitted.add(aid)
+                    out.append(anchor_span(anchor))
+                    counters["anchors"] += 1
+            anchor_pos += 1
+        return "".join(out)
+
+    def render_line(e):
+        segs = e.get("segs") or []
+        if not segs:
+            return ""
+        line = e.get("line")
+        role = e.get("role")
+        is_verse = role in ("verse_start", "verse_cont")
+        atoms_by_idx = {}
+        if is_verse:
+            for key, atoms in bible_layout.iter_plain_run_atoms(e, contexts, scanner, keep_prefix=True):
+                atoms_by_idx[key[1]] = atoms
+        parts = []
+        for idx, (run, part) in enumerate(segs):
+            if run.get("is_link") or run.get("is_superscript"):
+                parts.append(render_run(run))
+                if run.get("is_superscript"):
+                    counters["superscript"] += 1
+                if run.get("is_link"):
+                    counters["links"] += 1
+                continue
+            color_style = style_for_run(run)
+            if (line, idx) in nav_links:
+                parts.append(render_nav_part(part, nav_links[(line, idx)], color_style))
+                counters["links"] += len(nav_links[(line, idx)])
+                continue
+            if is_verse and idx in atoms_by_idx:
+                for atom in atoms_by_idx[idx]:
+                    if atom[0] == "t":
+                        parts.append(
+                            f'<span class="isilo-run" style="{esc_attr(color_style)}">'
+                            f'{esc_text(atom[1])}</span>'
+                        )
+                    else:
+                        parts.append(render_marker_atom(atom, color_style))
+                        dl, ds = bible_layout.atom_counts(atom)
+                        counters["links"] += dl
+                        counters["superscript"] += ds
+                continue
+            parts.append(
+                f'<span class="isilo-run" style="{esc_attr(color_style)}">{esc_text(part)}</span>'
+            )
+        return "".join(parts)
+
+    body_parts = []
+    # Anchors that sit before the first block line.
+    first_line = next((e["line"] for e in entries if isinstance(e.get("line"), int)), None)
+    if first_line is not None and anchor_lines and anchor_lines[anchor_pos] < first_line:
+        body_parts.append(emit_anchors_upto(first_line - 1))
+
+    for unit in bible_layout.group_units(entries):
+        if unit["type"] == "center":
+            e = unit["entries"][0]
+            prefix = emit_anchors_upto(e["line"]) if isinstance(e.get("line"), int) else ""
+            lines_attr = f' data-line="{esc_attr(e.get("line"))}"'
+            body_parts.append(
+                f'<p class="isilo-block bible-center align-center" data-bible-role="center"'
+                f'{lines_attr} style="text-align:center">'
+                + prefix + render_line(e) + "</p>\n"
+            )
+            continue
+        kind = unit["kind"]  # "verse" | "footnote"
+        lines_inner = []
+        line_numbers = []
+        for e in unit["entries"]:
+            if isinstance(e.get("line"), int):
+                lines_inner.append(emit_anchors_upto(e["line"]))
+                line_numbers.append(str(e["line"]))
+            lines_inner.append(render_line(e))
+        cls = "isilo-block bible-verse align-justify" if kind == "verse" \
+            else "isilo-block bible-footnote align-justify"
+        lines_attr = f' data-lines="{esc_attr(",".join(line_numbers))}"'
+        body_parts.append(
+            f'<p class="{cls}" data-bible-kind="{esc_attr(kind)}"{lines_attr} '
+            f'style="text-align:justify">'
+            + "\n".join(lines_inner) + "</p>\n"
+        )
+
+    # Any anchor that was not attached to a line still gets a stable DOM id.
+    body_parts.append(emit_anchors_upto(None))
+
+    return (
+        f'<article class="page-section page-bible" id="{esc_attr(page_id)}" '
+        f'data-page-id="{esc_attr(page_id)}" data-page-index="{page_index}" '
+        f'data-page-group="{esc_attr(page.get("group") or "")}" '
+        f'data-title="{esc_attr(title)}">\n'
+        f'  <h1 class="sr-only">{esc_text(title)}</h1>\n'
+        f'  <div class="page-body">\n'
+        + "".join(body_parts)
+        + "  </div>\n"
+        + "</article>\n"
+    )
+
+
+def render_normal_page(page: dict, emitted: set, counters: dict, asset_prefix: str = "",
+                       vocab=None) -> str:
+    if page.get("group") == "alkitab":
+        return render_bible_page(page, emitted, counters, asset_prefix, vocab)
     page_id = page.get("page_id")
     page_index = page.get("page_index")
     title = page.get("title") or f"Halaman {page_index}"
@@ -598,6 +801,10 @@ def render_corpus(corpus: dict, out_dir: Path, start: int, end: int,
                 if aid:
                     anchor_catalog[aid] = anchor
 
+    vocab = None
+    if any(p.get("group") == "alkitab" for p in pages):
+        vocab = bible_layout.build_vocab(corpus)
+
     asset_urls = set()
     href_targets = set()
     for page in selected:
@@ -610,6 +817,16 @@ def render_corpus(corpus: dict, out_dir: Path, start: int, end: int,
                         href_targets.add(href[1:])
                     else:
                         href_targets.add("page-0000")
+        if page.get("group") == "alkitab" and vocab is not None:
+            for items in bible_layout.scan_page_nav_links(page).values():
+                for _start, _end, _num, href in items:
+                    href_targets.add(href.lstrip("#"))
+            for atoms in bible_layout.scan_page_verse_markers(page, vocab).values():
+                for atom in atoms:
+                    if atom[0] in ("mw", "mws", "m", "wl", "emb"):
+                        href = atom[1]
+                        if isinstance(href, str) and href.startswith("#") and len(href) > 1:
+                            href_targets.add(href[1:])
 
     out_dir = out_dir.resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -643,7 +860,7 @@ def render_corpus(corpus: dict, out_dir: Path, start: int, end: int,
         if is_cover_page(page):
             article = render_cover_page(page, emitted_ids, counters, asset_prefix="../")
         else:
-            article = render_normal_page(page, emitted_ids, counters, asset_prefix="../")
+            article = render_normal_page(page, emitted_ids, counters, asset_prefix="../", vocab=vocab)
         doc = build_page_document(page_id, page_index, title, article)
         filename = f"{page_id}.html"
         write_text_atomic(pages_dir / filename, doc)
