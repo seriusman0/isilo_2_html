@@ -1,0 +1,62 @@
+<%- include('../partials/head', { title: 'Ubah Halaman', pageId: 'pages' }) %>
+<%- include('../partials/sidebar', { heading: 'Ubah Halaman', pageId: 'pages' }) %>
+
+<div class="card card-narrow">
+  <div class="card-head">
+    <div>
+      <h2><%= base.id %></h2>
+      <p class="card-sub">Halaman ke-<%= base.index %> &middot; path: <span class="mono"><%= base.path %></span></p>
+    </div>
+    <a class="btn btn-secondary btn-sm" href="/cms/pages">Kembali</a>
+  </div>
+
+  <% if (errors && errors.length) { %>
+  <div class="alert alert-error" role="alert">
+    <ul class="error-list">
+      <% errors.forEach(function (error) { %><li><%= error %></li><% }); %>
+    </ul>
+  </div>
+  <% } %>
+
+  <div class="form-info">
+    <div><span class="muted-text">Judul default:</span> <%= base.title %></div>
+    <div><span class="muted-text">Grup default:</span> <%= base.group %></div>
+    <div><span class="muted-text">Terakhir diubah via CMS:</span> <%= override ? formatDateTime(override.updated_at) : 'Belum ada perubahan' %></div>
+  </div>
+
+  <form method="post" action="/cms/pages/<%= base.id %>/edit" class="form">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="form-row">
+      <label for="title">Judul halaman</label>
+      <input id="title" name="title" type="text" required maxlength="200" value="<%= values.title %>">
+      <p class="form-hint">Judul ini tampil di sidebar reader dan pencarian halaman.</p>
+    </div>
+    <div class="form-row">
+      <label for="group">Grup</label>
+      <input id="group" name="group" type="text" required maxlength="80" value="<%= values.group %>" placeholder="mis. alkitab, kidung_suplemen, perpustakaan">
+    </div>
+    <div class="form-row form-check">
+      <label class="check-label">
+        <input type="checkbox" name="is_hidden" value="1" <%= values.hidden ? 'checked' : '' %>>
+        <span>Sembunyikan halaman dari reader</span>
+      </label>
+      <p class="form-hint">Halaman tersembunyi dihapus dari daftar navigasi dan tidak dapat diakses oleh anggota. Admin masih dapat membuka pratinjau lewat URL langsung.</p>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">Simpan Perubahan</button>
+      <a class="btn btn-secondary" href="/cms/pages">Batal</a>
+    </div>
+  </form>
+
+  <% if (override) { %>
+  <div class="form-divider"></div>
+  <form method="post" action="/cms/pages/<%= base.id %>/reset" class="form">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="form-actions">
+      <button class="btn btn-warning" type="submit" data-confirm="Kembalikan halaman <%= base.id %> ke judul, grup, dan status default?">Reset ke Default</button>
+    </div>
+  </form>
+  <% } %>
+</div>
+
+<%- include('../partials/footer') %>

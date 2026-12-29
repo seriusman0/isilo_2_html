@@ -1,0 +1,84 @@
+<%- include('../partials/head', { title: 'Pengguna', pageId: 'users' }) %>
+<%- include('../partials/sidebar', { heading: 'Pengguna', pageId: 'users' }) %>
+
+<div class="card">
+  <div class="card-head">
+    <div>
+      <h2>Daftar Pengguna</h2>
+      <p class="card-sub">Tambahkan pengguna agar dapat login dan mengakses reader. Total <%= users.length %> akun.</p>
+    </div>
+    <a class="btn btn-primary" href="/cms/users/new">Tambah Pengguna</a>
+  </div>
+
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Nama</th>
+          <th>Email</th>
+          <th>Peran</th>
+          <th>Status</th>
+          <th>Login Terakhir</th>
+          <th class="col-actions">Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% users.forEach(function (u) { %>
+        <tr>
+          <td>
+            <strong><%= u.name %></strong>
+            <% if (u.id === currentUser.id) { %><span class="badge badge-neutral">Anda</span><% } %>
+          </td>
+          <td class="cell-break"><%= u.email %></td>
+          <td>
+            <span class="badge <%= u.role === 'admin' ? 'badge-admin' : 'badge-member' %>">
+              <%= u.role === 'admin' ? 'Admin' : 'Anggota' %>
+            </span>
+          </td>
+          <td>
+            <% if (u.is_active) { %>
+              <span class="badge badge-success">Aktif</span>
+            <% } else { %>
+              <span class="badge badge-danger">Nonaktif</span>
+            <% } %>
+          </td>
+          <td class="nowrap">
+            <% if (u.last_login_at) { %>
+              <%= formatDateTime(u.last_login_at) %>
+              <% if (u.last_login_ip) { %><div class="muted-text mono"><%= u.last_login_ip %></div><% } %>
+            <% } else { %>
+              <span class="muted-text">Belum pernah</span>
+            <% } %>
+          </td>
+          <td class="col-actions">
+            <div class="row-actions">
+              <a class="btn btn-sm btn-secondary" href="/cms/users/<%= u.id %>/edit">Ubah</a>
+              <% if (u.id === currentUser.id) { %>
+                <a class="btn btn-sm btn-secondary" href="/cms/account/password">Password</a>
+              <% } else { %>
+                <a class="btn btn-sm btn-secondary" href="/cms/users/<%= u.id %>/password">Reset Password</a>
+                <form method="post" action="/cms/users/<%= u.id %>/toggle" class="inline-form">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                  <button class="btn btn-sm <%= u.is_active ? 'btn-warning' : 'btn-success' %>" type="submit"
+                    data-confirm="<%= u.is_active ? 'Nonaktifkan' : 'Aktifkan' %> pengguna <%= u.email %>?">
+                    <%= u.is_active ? 'Nonaktifkan' : 'Aktifkan' %>
+                  </button>
+                </form>
+                <form method="post" action="/cms/users/<%= u.id %>/delete" class="inline-form">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                  <button class="btn btn-sm btn-danger" type="submit"
+                    data-confirm="Hapus permanen pengguna <%= u.email %>? Tindakan ini tidak dapat dibatalkan.">
+                    Hapus
+                  </button>
+                </form>
+              <% } %>
+            </div>
+          </td>
+        </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

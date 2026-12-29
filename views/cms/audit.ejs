@@ -1,0 +1,60 @@
+<%- include('../partials/head', { title: 'Audit Log', pageId: 'audit' }) %>
+<%- include('../partials/sidebar', { heading: 'Audit Log', pageId: 'audit' }) %>
+
+<div class="card">
+  <div class="card-head">
+    <div>
+      <h2>Log Aktivitas</h2>
+      <p class="card-sub">Total <%= total %> catatan. Login, perubahan pengguna, dan perubahan halaman tercatat di sini.</p>
+    </div>
+  </div>
+
+  <% if (logs.length === 0) { %>
+  <p class="empty-state">Belum ada catatan audit.</p>
+  <% } else { %>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Waktu</th>
+          <th>Aktor</th>
+          <th>Aksi</th>
+          <th>Target</th>
+          <th>Detail</th>
+          <th>IP</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% logs.forEach(function (log) { %>
+        <tr>
+          <td class="nowrap"><%= formatDateTime(log.created_at) %></td>
+          <td class="cell-break"><%= log.actor_email || '-' %></td>
+          <td><span class="badge badge-neutral"><%= actionLabel(log.action) %></span></td>
+          <td class="nowrap"><%= log.target_type ? log.target_type + ' #' + (log.target_id || '-') : '-' %></td>
+          <td class="cell-detail"><% if (log.detailsText) { %><code><%= log.detailsText %></code><% } else { %>-<% } %></td>
+          <td class="mono nowrap"><%= log.ip || '-' %></td>
+        </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+
+  <% if (totalPages > 1) { %>
+  <nav class="pagination" aria-label="Navigasi audit">
+    <% if (page > 1) { %>
+      <a class="btn btn-sm btn-secondary" href="/cms/audit?page=<%= page - 1 %>">&larr; Sebelumnya</a>
+    <% } else { %>
+      <span class="btn btn-sm btn-secondary is-disabled">&larr; Sebelumnya</span>
+    <% } %>
+    <span class="pagination-info">Halaman <%= page %> dari <%= totalPages %></span>
+    <% if (page < totalPages) { %>
+      <a class="btn btn-sm btn-secondary" href="/cms/audit?page=<%= page + 1 %>">Berikutnya &rarr;</a>
+    <% } else { %>
+      <span class="btn btn-sm btn-secondary is-disabled">Berikutnya &rarr;</span>
+    <% } %>
+  </nav>
+  <% } %>
+  <% } %>
+</div>
+
+<%- include('../partials/footer') %>

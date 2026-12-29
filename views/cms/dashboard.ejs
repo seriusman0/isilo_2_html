@@ -1,0 +1,74 @@
+<%- include('../partials/head', { title: 'Dashboard', pageId: 'dashboard' }) %>
+<%- include('../partials/sidebar', { heading: 'Dashboard', pageId: 'dashboard' }) %>
+
+<div class="stat-grid">
+  <div class="stat-card">
+    <div class="stat-label">Total Pengguna</div>
+    <div class="stat-value"><%= stats.totalUsers %></div>
+    <div class="stat-sub"><%= stats.activeUsers %> aktif &middot; <%= stats.activeAdmins %> admin</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Sesi Aktif</div>
+    <div class="stat-value"><%= stats.activeSessions %></div>
+    <div class="stat-sub">Sesi login yang belum kedaluwarsa</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Halaman Reader</div>
+    <div class="stat-value"><%= stats.totalPages %></div>
+    <div class="stat-sub"><%= stats.hiddenPages %> disembunyikan &middot; <%= stats.editedPages %> override</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Catatan Audit</div>
+    <div class="stat-value"><%= stats.auditCount %></div>
+    <div class="stat-sub">Aktivitas login &amp; perubahan data</div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-head">
+    <h2>Aksi Cepat</h2>
+  </div>
+  <div class="quick-actions">
+    <a class="btn btn-primary" href="/cms/users/new">Tambah Pengguna</a>
+    <a class="btn btn-secondary" href="/cms/users">Kelola Pengguna</a>
+    <a class="btn btn-secondary" href="/cms/pages">Kelola Halaman</a>
+    <a class="btn btn-secondary" href="/reader/" target="_blank" rel="noopener">Buka Reader</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-head">
+    <h2>Aktivitas Terbaru</h2>
+    <a class="link-more" href="/cms/audit">Lihat semua</a>
+  </div>
+  <% if (recentAudit.length === 0) { %>
+  <p class="empty-state">Belum ada aktivitas tercatat.</p>
+  <% } else { %>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Waktu</th>
+          <th>Aktor</th>
+          <th>Aksi</th>
+          <th>Target</th>
+          <th>IP</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% recentAudit.forEach(function (log) { %>
+        <tr>
+          <td class="nowrap"><%= formatDateTime(log.created_at) %></td>
+          <td><%= log.actor_email || '-' %></td>
+          <td><span class="badge badge-neutral"><%= actionLabel(log.action) %></span></td>
+          <td><%= log.target_type ? log.target_type + ' #' + (log.target_id || '-') : '-' %></td>
+          <td class="mono"><%= log.ip || '-' %></td>
+        </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+  <% } %>
+</div>
+
+<%- include('../partials/footer') %>

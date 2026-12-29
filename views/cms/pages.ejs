@@ -1,0 +1,78 @@
+<%- include('../partials/head', { title: 'Halaman', pageId: 'pages' }) %>
+<%- include('../partials/sidebar', { heading: 'Halaman', pageId: 'pages' }) %>
+
+<div class="card">
+  <div class="card-head">
+    <div>
+      <h2>Kelola Halaman Reader</h2>
+      <p class="card-sub">
+        Total <%= totalAll %> halaman &middot; <%= hiddenCount %> disembunyikan &middot; menampilkan <%= totalFiltered %> hasil.
+        Judul dan grup yang diubah langsung diterapkan pada sidebar reader; halaman tersembunyi tidak dapat diakses anggota.
+      </p>
+    </div>
+    <form method="get" action="/cms/pages" class="search-form">
+      <input type="search" name="q" value="<%= q %>" placeholder="Cari ID, judul, atau grup..." aria-label="Cari halaman">
+      <button class="btn btn-secondary" type="submit">Cari</button>
+      <% if (q) { %><a class="btn btn-ghost" href="/cms/pages">Reset</a><% } %>
+    </form>
+  </div>
+
+  <% if (items.length === 0) { %>
+  <p class="empty-state">Tidak ada halaman yang cocok dengan pencarian "<%= q %>".</p>
+  <% } else { %>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>No</th>
+          <th>ID</th>
+          <th>Judul</th>
+          <th>Grup</th>
+          <th>Status</th>
+          <th class="col-actions">Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% items.forEach(function (p) { %>
+        <tr>
+          <td><%= p.index %></td>
+          <td class="mono nowrap"><%= p.id %></td>
+          <td class="cell-title"><%= p.title %></td>
+          <td><%= p.group %></td>
+          <td>
+            <% if (p.hidden) { %>
+              <span class="badge badge-danger">Tersembunyi</span>
+            <% } else if (p.hasOverride) { %>
+              <span class="badge badge-warning">Diubah</span>
+            <% } else { %>
+              <span class="badge badge-neutral">Default</span>
+            <% } %>
+          </td>
+          <td class="col-actions">
+            <a class="btn btn-sm btn-secondary" href="/cms/pages/<%= p.id %>/edit">Ubah</a>
+          </td>
+        </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+
+  <% if (totalPages > 1) { %>
+  <nav class="pagination" aria-label="Navigasi halaman">
+    <% if (page > 1) { %>
+      <a class="btn btn-sm btn-secondary" href="/cms/pages?page=<%= page - 1 %><%= q ? '&q=' + encodeURIComponent(q) : '' %>">&larr; Sebelumnya</a>
+    <% } else { %>
+      <span class="btn btn-sm btn-secondary is-disabled">&larr; Sebelumnya</span>
+    <% } %>
+    <span class="pagination-info">Halaman <%= page %> dari <%= totalPages %></span>
+    <% if (page < totalPages) { %>
+      <a class="btn btn-sm btn-secondary" href="/cms/pages?page=<%= page + 1 %><%= q ? '&q=' + encodeURIComponent(q) : '' %>">Berikutnya &rarr;</a>
+    <% } else { %>
+      <span class="btn btn-sm btn-secondary is-disabled">Berikutnya &rarr;</span>
+    <% } %>
+  </nav>
+  <% } %>
+  <% } %>
+</div>
+
+<%- include('../partials/footer') %>

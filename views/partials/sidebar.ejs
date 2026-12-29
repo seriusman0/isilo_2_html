@@ -1,0 +1,41 @@
+<div class="cms-layout">
+  <aside class="cms-sidebar" id="cms-sidebar" aria-label="Navigasi CMS">
+    <div class="cms-brand">
+      <div class="cms-brand-mark" aria-hidden="true">iS</div>
+      <div>
+        <div class="cms-brand-name">iSilo CMS</div>
+        <div class="cms-brand-sub">Reader &amp; Konten</div>
+      </div>
+    </div>
+    <nav class="cms-nav">
+      <% if (currentUser.role === 'admin') { %>
+      <a class="cms-nav-item <%= pageId === 'dashboard' ? 'active' : '' %>" href="/cms">Dashboard</a>
+      <a class="cms-nav-item <%= pageId === 'users' ? 'active' : '' %>" href="/cms/users">Pengguna</a>
+      <a class="cms-nav-item <%= pageId === 'pages' ? 'active' : '' %>" href="/cms/pages">Halaman</a>
+      <a class="cms-nav-item <%= pageId === 'audit' ? 'active' : '' %>" href="/cms/audit">Audit Log</a>
+      <div class="cms-nav-label">Pembaca</div>
+      <% } %>
+      <a class="cms-nav-item" href="/reader/">Buka Reader</a>
+      <a class="cms-nav-item <%= pageId === 'account' ? 'active' : '' %>" href="/cms/account">Akun Saya</a>
+    </nav>
+    <div class="cms-sidebar-foot">
+      <div class="cms-user-meta">
+        <div class="cms-user-name"><%= currentUser.name %></div>
+        <div class="cms-user-email"><%= currentUser.email %></div>
+        <span class="badge badge-role"><%= currentUser.role === 'admin' ? 'Admin' : 'Anggota' %></span>
+      </div>
+      <form method="post" action="/logout">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <button class="btn btn-ghost btn-sm btn-block" type="submit">Keluar</button>
+      </form>
+    </div>
+  </aside>
+  <main class="cms-main">
+    <header class="cms-topbar">
+      <button type="button" class="cms-menu-btn" id="cms-menu-btn" aria-label="Buka menu" aria-controls="cms-sidebar" aria-expanded="false">&#9776;</button>
+      <h1 class="cms-heading"><%= heading %></h1>
+    </header>
+    <div class="cms-content">
+      <% if (flash) { %>
+      <div class="alert alert-<%= flash.type %>" role="status"><%= flash.message %></div>
+      <% } %>

@@ -1,0 +1,55 @@
+<%- include('../partials/head', { title: 'Akun Saya', pageId: 'account' }) %>
+<%- include('../partials/sidebar', { heading: 'Akun Saya', pageId: 'account' }) %>
+
+<div class="two-col">
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <h2>Profil</h2>
+        <p class="card-sub">Perbarui nama dan email akun Anda.</p>
+      </div>
+    </div>
+
+    <% if (errors && errors.length) { %>
+    <div class="alert alert-error" role="alert">
+      <ul class="error-list">
+        <% errors.forEach(function (error) { %><li><%= error %></li><% }); %>
+      </ul>
+    </div>
+    <% } %>
+
+    <form method="post" action="/cms/account" class="form">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <div class="form-row">
+        <label for="name">Nama lengkap</label>
+        <input id="name" name="name" type="text" required maxlength="80" value="<%= values.name %>">
+      </div>
+      <div class="form-row">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required maxlength="254" value="<%= values.email %>">
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit">Simpan Profil</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <h2>Keamanan Akun</h2>
+        <p class="card-sub">Peran: <strong><%= currentUser.role === 'admin' ? 'Admin' : 'Anggota' %></strong> &middot; bergabung <%= formatDateTime(currentUser.created_at) %></p>
+      </div>
+    </div>
+    <p class="card-text">Gunakan password yang kuat dan unik. Mengganti password akan mencabut semua sesi login lama Anda.</p>
+    <div class="form-actions">
+      <a class="btn btn-secondary" href="/cms/account/password">Ubah Password</a>
+    </div>
+    <div class="form-info">
+      <div><span class="muted-text">Login terakhir:</span> <%= currentUser.last_login_at ? formatDateTime(currentUser.last_login_at) : 'Belum pernah' %></div>
+      <div><span class="muted-text">Password terakhir diubah:</span> <%= currentUser.password_changed_at ? formatDateTime(currentUser.password_changed_at) : 'Belum pernah' %></div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

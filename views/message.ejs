@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= title %> · iSilo Reader</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    background: #0f172a; color: #0f172a;
+    display: flex; align-items: center; justify-content: center; padding: 24px;
+  }
+  .card {
+    background: #fff; border-radius: 16px; padding: 32px 30px;
+    max-width: 440px; width: 100%; text-align: center;
+    box-shadow: 0 24px 60px rgba(2, 6, 23, 0.4);
+  }
+  .code { font-size: 13px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #6366f1; margin-bottom: 8px; }
+  h1 { font-size: 21px; margin: 0 0 10px; }
+  p { margin: 0 0 22px; color: #475569; font-size: 14.5px; line-height: 1.55; }
+  a {
+    display: inline-block; text-decoration: none; color: #fff;
+    background: #4f46e5; padding: 10px 18px; border-radius: 10px;
+    font-size: 14px; font-weight: 600;
+  }
+  a:hover { filter: brightness(1.08); }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="code">iSilo Reader</div>
+    <h1><%= title %></h1>
+    <p><%= message %></p>
+    <% if (currentUser) { %>
+    <a href="/">Kembali ke aplikasi</a>
+    <% } else { %>
+    <a href="/login">Masuk</a>
+    <% } %>
+  </div>
+</body>
+</html>

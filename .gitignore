@@ -25,3 +25,9 @@
 __pycache__/
 *.pyc
 *.tmp
+
+# Aplikasi Node.js / CMS
+/node_modules/
+/data/
+/.env
+/coverage/
