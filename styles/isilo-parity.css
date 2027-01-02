@@ -383,9 +383,6 @@ input {
 .block-paragraph {
   margin: 0 0 0.68em;
   white-space: pre-wrap;
-  font-family: 'Courier New', Courier, monospace;
-  font-size: 13px;
-  line-height: 1.4;
 }
 .isilo-run {
   white-space: pre-wrap;
