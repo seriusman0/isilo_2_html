@@ -37,9 +37,12 @@ function createReaderRouter({ store, catalog, outputDir }) {
     try {
       const template = getViewerTemplate();
       const navJson = JSON.stringify(catalog.buildNav(store.listPageOverrides())).replace(/</g, '\\u003c');
-      const html = NAV_FALLBACK_RE.test(template)
+      let html = NAV_FALLBACK_RE.test(template)
         ? template.replace(NAV_FALLBACK_RE, (match, open, oldJson, close) => open + navJson + close)
         : template;
+      const userRole = req.user ? req.user.role : '';
+      const roleScript = `<script>window.__USER_ROLE__ = '${userRole}';</script>\n`;
+      html = html.replace('</head>', roleScript + '</head>');
       res.type('html').send(html);
     } catch (err) {
       next(err);

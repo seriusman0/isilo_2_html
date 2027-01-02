@@ -134,6 +134,13 @@ function createAuthRouter({ store, config, audit, dummyHash }) {
     req.session.userId = user.id;
     req.session.csrfToken = crypto.randomBytes(32).toString('hex');
 
+    const rememberMe = req.body && (req.body.remember === '1' || req.body.remember === 'on' || req.body.remember === 'true');
+    if (rememberMe) {
+      const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
+      req.session.cookie.maxAge = THIRTY_DAYS_MS;
+      req.session.rememberMe = true;
+    }
+
     const fresh = store.findUserById(user.id);
     req.user = fresh;
     req.flash('success', 'Selamat datang, ' + fresh.name + '!');

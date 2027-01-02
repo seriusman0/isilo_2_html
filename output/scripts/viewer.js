@@ -340,6 +340,9 @@
       item.href = entry.path || pagePath(entry.id);
       item.setAttribute('data-page-target', entry.id);
       item.setAttribute('data-page-index', String(entry.index));
+      // Tambahkan title asli ke item agar search bisa mengaksesnya
+      item.setAttribute('data-page-title', entry.title || '');
+      
       var num = document.createElement('span');
       num.className = 'page-item-num';
       num.textContent = String(entry.index).padStart(4, '0');
@@ -362,10 +365,32 @@
   if (filter) {
     filter.addEventListener('input', function () {
       var query = (filter.value || '').toLowerCase().trim();
+      if (query === '') {
+        pageItems.forEach(function(item) { item.hidden = false; });
+        return;
+      }
+      
+      // Scanning realtime ke setiap halaman
       pageItems.forEach(function (item) {
+        var pageId = item.getAttribute('data-page-target');
         var haystack = ((item.getAttribute('data-page-index') || '') + ' ' +
-          (item.textContent || '')).toLowerCase();
-        item.hidden = query !== '' && haystack.indexOf(query) === -1;
+          (item.getAttribute('data-page-title') || '')).toLowerCase();
+        
+        // Cek apakah sudah di-cache/dimuat?
+        // Untuk real-time full scan, kita fetch semua konten jika perlu.
+        // Namun untuk efisiensi, kita bisa scan hanya jika judul tidak match.
+        if (haystack.indexOf(query) !== -1) {
+          item.hidden = false;
+        } else {
+          // Fallback: Scan isi file page-XXXX.html
+          item.hidden = true; // Sembunyikan dulu
+          var src = pagePath(pageId);
+          fetch(src).then(function(r) { return r.text(); }).then(function(text) {
+             if (text.toLowerCase().indexOf(query) !== -1) {
+               item.hidden = false;
+             }
+          });
+        }
       });
     });
   }
@@ -439,4 +464,65 @@
   }).catch(function () {
     showError('Gagal memuat indeks navigasi.');
   });
+
+  var downloadTxtBtn = document.getElementById('download-txt');
+  var downloadPdfBtn = document.getElementById('download-pdf');
+  var editPageBtn = document.getElementById('edit-page-btn');
+
+  if (window.__USER_ROLE__ === 'admin' && editPageBtn) {
+    editPageBtn.style.display = 'inline-block';
+  }
+
+  if (downloadTxtBtn) {
+    downloadTxtBtn.addEventListener('click', function () {
+      if (!currentPageId) return;
+      var src = pagePath(currentPageId);
+      fetch(src, { cache: 'no-store' })
+        .then(function (res) { return res.text(); })
+        .then(function (text) {
+          var parser = new DOMParser();
+          var doc = parser.parseFromString(text, 'text/html');
+          var article = doc.querySelector('article');
+          var content = article ? article.textContent : doc.body.textContent;
+          content = content.replace(/\n\s*\n/g, '\n\n').trim();
+          var blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = currentPageId + '.txt';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        })
+        .catch(function () { alert('Gagal mengunduh file TXT.'); });
+    });
+  }
+
+  if (downloadPdfBtn) {
+    downloadPdfBtn.addEventListener('click', function () {
+      if (!currentPageId) return;
+      var src = pagePath(currentPageId);
+      var win = window.open(src, '_blank');
+      if (win) {
+        win.addEventListener('load', function () {
+          try { win.print(); } catch (err) {}
+        }, { once: true });
+      }
+    });
+  }
+
+  function updatePageButtons(pageId) {
+    if (editPageBtn && window.__USER_ROLE__ === 'admin') {
+      editPageBtn.href = '/cms/pages/' + pageId + '/edit';
+    }
+  }
+
+  window.addEventListener('message', function (event) {
+    var data = event.data;
+    if (data && data.type === 'isilo:page' && data.pageId) {
+      updatePageButtons(data.pageId);
+    }
+  });
+
 })();
